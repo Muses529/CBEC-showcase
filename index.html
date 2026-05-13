@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBEC 跨境电商运营系统 v2.0 - AI-Native智能运营平台</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #E76F51;
+            --primary-dark: #d55f41;
+            --secondary: #2A9D8F;
+            --accent: #F4A261;
+            --dark: #1a1a2e;
+            --darker: #0f0f1a;
+            --card-bg: #1e1e2e;
+            --text: #ffffff;
+            --text-secondary: #a0a0a0;
+            --gradient-1: linear-gradient(135deg, #E76F51 0%, #F4A261 100%);
+            --gradient-2: linear-gradient(135deg, #2A9D8F 0%, #264653 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--darker);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 导航栏 */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(15, 15, 26, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding: 0 5%;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            background: var(--gradient-1);
+            color: white !important;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600 !important;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(231, 111, 81, 0.3);
+        }
+
+        /* Hero区域 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 5% 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 40%, rgba(231, 111, 81, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 60%, rgba(42, 157, 143, 0.1) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-5%, 5%); }
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(231, 111, 81, 0.15);
+            border: 1px solid rgba(231, 111, 81, 0.3);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--primary);
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #fff 0%, #a0a0a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero h1 span {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* 功能模块 */
+        .section {
+            padding: 100px 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 模块卡片 */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .module-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 32px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .module-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            border-color: rgba(231, 111, 81, 0.3);
+        }
+
+        .module-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .module-card:nth-child(1) .module-icon { background: linear-gradient(135deg, #E76F51, #F4A261); }
+        .module-card:nth-child(2) .module-icon { background: linear-gradient(135deg, #2A9D8F, #264653); }
+        .module-card:nth-child(3) .module-icon { background: linear-gradient(135deg, #457B9D, #1D3557); }
+        .module-card:nth-child(4) .module-icon { background: linear-gradient(135deg, #E9C46A, #F4A261); }
+        .module-card:nth-child(5) .module-icon { background: linear-gradient(135deg, #F77F00, #E76F51); }
+
+        .module-card h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .module-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .module-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .module-tag {
+            background: rgba(255,255,255,0.05);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* AI团队展示 */
+        .ai-team-section {
+            background: linear-gradient(180deg, var(--darker) 0%, #16213e 100%);
+        }
+
+        .layers-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .layer {
+            margin-bottom: 40px;
+        }
+
+        .layer-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .layer-badge {
+            background: var(--gradient-2);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .layer-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.1), transparent);
+        }
+
+        .ai-agents {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .ai-agent {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px 24px;
+            min-width: 200px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s;
+        }
+
+        .ai-agent:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+        }
+
+        .ai-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .ai-role {
+            color: var(--primary);
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .ai-specialty {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        /* SOP流程 */
+        .sop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .sop-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s;
+        }
+
+        .sop-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .sop-header {
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .sop-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .sop-card:nth-child(1) .sop-icon { background: #E76F51; }
+        .sop-card:nth-child(2) .sop-icon { background: #2A9D8F; }
+        .sop-card:nth-child(3) .sop-icon { background: #F4A261; }
+        .sop-card:nth-child(4) .sop-icon { background: #457B9D; }
+        .sop-card:nth-child(5) .sop-icon { background: #E9C46A; }
+        .sop-card:nth-child(6) .sop-icon { background: #264653; }
+
+        .sop-title h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .sop-title span {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .sop-steps {
+            padding: 16px 24px;
+        }
+
+        .sop-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 8px 0;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .step-no {
+            width: 22px;
+            height: 22px;
+            background: rgba(231, 111, 81, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        /* 评估体系 */
+        .eval-section {
+            background: linear-gradient(180deg, #16213e 0%, var(--darker) 100%);
+        }
+
+        .eval-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .eval-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .eval-score {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .eval-card:nth-child(1) .eval-score { color: #10b981; }
+        .eval-card:nth-child(2) .eval-score { color: #22c55e; }
+        .eval-card:nth-child(3) .eval-score { color: #eab308; }
+        .eval-card:nth-child(4) .eval-score { color: #f97316; }
+        .eval-card:nth-child(5) .eval-score { color: #ef4444; }
+        .eval-card:nth-child(6) .eval-score { color: #dc2626; }
+
+        .eval-label {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .eval-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* 页脚 */
+        footer {
+            background: var(--card-bg);
+            padding: 60px 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .footer-logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--gradient-1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .footer-version {
+            margin-top: 16px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-stats {
+                gap: 30px;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .modules-grid, .sop-grid, .eval-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 动画 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">🚢</div>
+            <span>CBEC</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#features">核心功能</a></li>
+            <li><a href="#ai-team">AI团队</a></li>
+            <li><a href="#sop">SOP流程</a></li>
+            <li><a href="#eval">评估体系</a></li>
+            <li><a href="#contact" class="nav-cta">联系我们</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero区域 -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                🚀 v2.0 AI-Native 全新发布
+            </div>
+            <h1>CBEC <span>跨境电商运营系统</span></h1>
+            <p class="hero-desc">
+                基于AI-Native方法论构建的智能运营平台，整合组织管理、AI团队协作、
+                SOP标准化流程与数据评估体系，助力跨境电商企业实现高效增长。
+            </p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">32+</div>
+                    <div class="stat-label">组织成员</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">14</div>
+                    <div class="stat-label">AI数字员工</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">SOP工作流</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">9</div>
+                    <div class="stat-label">业务中心</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心功能 -->
+    <section class="section" id="features">
+        <div class="section-header">
+            <h2>🚀 核心功能模块</h2>
+            <p>五大功能模块覆盖跨境电商运营全链路</p>
+        </div>
+        <div class="modules-grid">
+            <div class="module-card fade-in">
+                <div class="module-icon">🏢</div>
+                <h3>组织架构管理</h3>
+                <p>清晰的组织架构可视化，涵盖32名员工跨9个中心的完整体系，支持点击查看员工详情信息。</p>
+                <div class="module-tags">
+                    <span class="module-tag">组织可视化</span>
+                    <span class="module-tag">员工管理</span>
+                    <span class="module-tag">部门划分</span>
+                </div>
+            </div>
+            <div class="module-card fade-in">
+                <div class="module-icon">🤖</div>
+                <h3>AI Team Simulator</h3>
+                <p>14个专业化AI数字员工，覆盖战略、增长、技术、创意、运营等全领域，支持Multi-Agent协作。</p>
+                <div class="module-tags">
+                    <span class="module-tag">多Agent协作</span>
+                    <span class="module-tag">专业分工</span>
+                    <span class="module-tag">智能决策</span>
+                </div>
+            </div>
+            <div class="module-card fade-in">
+                <div class="module-icon">📋</div>
+                <h3>SOP工作流</h3>
+                <p>标准化业务流程模板，从每日晨报到年度复盘，从选品决策到自动化建设，全流程规范化管理。</p>
+                <div class="module-tags">
+                    <span class="module-tag">流程标准化</span>
+                    <span class="module-tag">效率提升</span>
+                    <span class="module-tag">最佳实践</span>
+                </div>
+            </div>
+            <div class="module-card fade-in">
+                <div class="module-icon">📊</div>
+                <h3>评估中心</h3>
+                <p>科学的评分体系与阈值处理规则，基于Cat Wu AI-Native PM方法论，确保评估客观公正。</p>
+                <div class="module-tags">
+                    <span class="module-tag">0-5分评分</span>
+                    <span class="module-tag">阈值处理</span>
+                    <span class="module-tag">质量管控</span>
+                </div>
+            </div>
+            <div class="module-card fade-in">
+                <div class="module-icon">📚</div>
+                <h3>知识库</h3>
+                <p>AI-Native PM方法论精华、三大底层原则、快速参考指南，让知识传承更高效。</p>
+                <div class="module-tags">
+                    <span class="module-tag">方法论</span>
+                    <span class="module-tag">经验沉淀</span>
+                    <span class="module-tag">快速查询</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI团队 -->
+    <section class="section ai-team-section" id="ai-team">
+        <div class="section-header">
+            <h2>🤖 AI数字员工团队</h2>
+            <p>14个专业化AI角色，覆盖企业运营全场景</p>
+        </div>
+        <div class="layers-container">
+            <div class="layer fade-in">
+                <div class="layer-header">
+                    <span class="layer-badge">Layer 1 - Executive 战略决策层</span>
+                    <div class="layer-line"></div>
+                </div>
+                <div class="ai-agents">
+                    <div class="ai-agent">
+                        <div class="ai-name">MARCUS</div>
+                        <div class="ai-role">战略架构师</div>
+                        <div class="ai-specialty">商业模式设计、竞争战略</div>
+                    </div>
+                    <div class="ai-agent">
+                        <div class="ai-name">DEREK</div>
+                        <div class="ai-role">增长黑客</div>
+                        <div class="ai-specialty">用户增长、转化率优化</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="layer fade-in">
+                <div class="layer-header">
+                    <span class="layer-badge">Layer 2 - Management 管理执行层</span>
+                    <div class="layer-line"></div>
+                </div>
+                <div class="ai-agents">
+                    <div class="ai-agent">
+                        <div class="ai-name">OSCAR</div>
+                        <div class="ai-role">财务管控</div>
+                        <div class="ai-specialty">财务建模、成本分析</div>
+                    </div>
+                    <div class="ai-agent">
+                        <div class="ai-name">ZACK</div>
+                        <div class="ai-role">运营效率</div>
+                        <div class="ai-specialty">流程优化、供应链管理</div>
+                    </div>
+                    <div class="ai-agent">
+                        <div class="ai-name">VICTOR</div>
+                        <div class="ai-role">技术架构</div>
+                        <div class="ai-specialty">系统架构、技术选型</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="layer fade-in">
+                <div class="layer-header">
+                    <span class="layer-badge">Layer 3 - Creative 创意策划层</span>
+                    <div class="layer-line"></div>
+                </div>
+                <div class="ai-agents">
+                    <div class="ai-agent">
+                        <div class="ai-name">NOVA</div>
+                        <div class="ai-role">品牌创意</div>
+                        <div class="ai-specialty">品牌策划、内容营销</div>
+                    </div>
+                    <div class="ai-agent">
+                        <div class="ai-name">LEO</div>
+                        <div class="ai-role">选品专家</div>
+                        <div class="ai-specialty">选品分析、市场调研</div>
+                    </div>
+                    <div class="ai-agent">
+                        <div class="ai-name">ETHAN</div>
+                        <div class="ai-role">数据分析</div>
+                        <div class="ai-specialty">数据挖掘、BI报表</div>
+                    </div>
+                    <div class="ai-agent">
+                        <div class="ai-name">SELENA</div>
+                        <div class="ai-role">用户体验</div>
+                        <div class="ai-specialty">UX设计、用户研究</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="layer fade-in">
+                <div class="layer-header">
+                    <span class="layer-badge">Layer 4 - Operations 运营执行层</span>
+                    <div class="layer-line"></div>
+                </div>
+                <div class="ai-agents">
+                    <div class="ai-agent">
+                        <div class="ai-name">JUNE</div>
+                        <div class="ai-role">供应链管理</div>
+                        <div class="ai-specialty">供应商管理、物流优化</div>
+                    </div>
+                    <div class="ai-agent">
+                        <div class="ai-name">DANTE</div>
+                        <div class="ai-role">合规风控</div>
+                        <div class="ai-specialty">合规审计、风险管理</div>
+                    </div>
+                    <div class="ai-agent">
+                        <div class="ai-name">LIAM</div>
+                        <div class="ai-role">HR专家</div>
+                        <div class="ai-specialty">招聘配置、人才发展</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="layer fade-in">
+                <div class="layer-header">
+                    <span class="layer-badge">Layer 5 - Support 支持赋能层</span>
+                    <div class="layer-line"></div>
+                </div>
+                <div class="ai-agents">
+                    <div class="ai-agent">
+                        <div class="ai-name">SCARLETT</div>
+                        <div class="ai-role">法务顾问</div>
+                        <div class="ai-specialty">合同审核、知识产权</div>
+                    </div>
+                    <div class="ai-agent">
+                        <div class="ai-name">SPIEL</div>
+                        <div class="ai-role">战略顾问</div>
+                        <div class="ai-specialty">战略规划、商业模式</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOP工作流 -->
+    <section class="section" id="sop">
+        <div class="section-header">
+            <h2>📋 SOP标准化工作流</h2>
+            <p>六大核心流程覆盖运营全周期</p>
+        </div>
+        <div class="sop-grid">
+            <div class="sop-card fade-in">
+                <div class="sop-header">
+                    <div class="sop-icon">晨</div>
+                    <div class="sop-title">
+                        <h4>SOP-1 每日运营晨报</h4>
+                        <span>跨境电商日常启动流程</span>
+                    </div>
+                </div>
+                <div class="sop-steps">
+                    <div class="sop-step"><span class="step-no">1</span>数据回顾：销售数据、Listing表现、广告支出</div>
+                    <div class="sop-step"><span class="step-no">2</span>问题识别：缺货、差评、违规、账户健康</div>
+                    <div class="sop-step"><span class="step-no">3</span>优先级排序：使用ICE框架评估</div>
+                    <div class="sop-step"><span class="step-no">4</span>任务分配：明确责任人和截止时间</div>
+                    <div class="sop-step"><span class="step-no">5</span>目标确认：当日销售目标、ACOS目标</div>
+                </div>
+            </div>
+
+            <div class="sop-card fade-in">
+                <div class="sop-header">
+                    <div class="sop-icon">复</div>
+                    <div class="sop-title">
+                        <h4>SOP-2 周度复盘会议</h4>
+                        <span>每周运营总结与下周规划</span>
+                    </div>
+                </div>
+                <div class="sop-steps">
+                    <div class="sop-step"><span class="step-no">1</span>KPI回顾：GMV、订单量、转化率、会话数据</div>
+                    <div class="sop-step"><span class="step-no">2</span>Campaign评估： Sponsored Ads、 Deals、促销</div>
+                    <div class="sop-step"><span class="step-no">3</span>竞品分析：定价策略、新上架、评论变化</div>
+                    <div class="sop-step"><span class="step-no">4</span>最佳实践：文档化成功经验和学习点</div>
+                    <div class="sop-step"><span class="step-no">5</span>下周计划：设定目标和行动计划</div>
+                </div>
+            </div>
+
+            <div class="sop-card fade-in">
+                <div class="sop-header">
+                    <div class="sop-icon">选</div>
+                    <div class="sop-title">
+                        <h4>SOP-3 选品决策流程</h4>
+                        <span>AI驱动的科学选品六步法</span>
+                    </div>
+                </div>
+                <div class="sop-steps">
+                    <div class="sop-step"><span class="step-no">1</span>市场调研：市场容量、趋势、季节性分析</div>
+                    <div class="sop-step"><span class="step-no">2</span>竞品分析：Top10竞品、定价、评论、BSR</div>
+                    <div class="sop-step"><span class="step-no">3</span>差异化定位：功能、设计、捆绑包、品质</div>
+                    <div class="sop-step"><span class="step-no">4</span>财务测算：成本、运费、FBA费用、ROI</div>
+                    <div class="sop-step"><span class="step-no">5</span>风险评估：IP问题、竞争强度、供应链</div>
+                    <div class="sop-step"><span class="step-no">6</span>决策投票：AI Team辩论模式达成决策</div>
+                </div>
+            </div>
+
+            <div class="sop-card fade-in">
+                <div class="sop-header">
+                    <div class="sop-icon">评</div>
+                    <div class="sop-title">
+                        <h4>SOP-4 AI Agent质量评估</h4>
+                        <span>AI Agent性能评估体系</span>
+                    </div>
+                </div>
+                <div class="sop-steps">
+                    <div class="sop-step"><span class="step-no">准</span>准确性 30% — 输出内容的准确性和专业性</div>
+                    <div class="sop-step"><span class="step-no">关</span>相关性 25% — 回应与用户需求的匹配程度</div>
+                    <div class="sop-step"><span class="step-no">全</span>完整性 20% — 回答的全面性和深度</div>
+                    <div class="sop-step"><span class="step-no">效</span>效率 15% — 响应速度和执行效率</div>
+                    <div class="sop-step"><span class="step-no">体</span>体验 10% — 沟通体验和易用性</div>
+                </div>
+            </div>
+
+            <div class="sop-card fade-in">
+                <div class="sop-header">
+                    <div class="sop-icon">面</div>
+                    <div class="sop-title">
+                        <h4>SOP-5 候选人面试评估</h4>
+                        <span>结构化面试评估流程</span>
+                    </div>
+                </div>
+                <div class="sop-steps">
+                    <div class="sop-step"><span class="step-no">1</span>简历筛选：对照岗位要求和文化匹配度</div>
+                    <div class="sop-step"><span class="step-no">2</span>初试(HR)：基本资质、动机、可用性</div>
+                    <div class="sop-step"><span class="step-no">3</span>专业面试：技术与功能面试</div>
+                    <div class="sop-step"><span class="step-no">4</span>案例面试：案例研究或工作样本演示</div>
+                    <div class="sop-step"><span class="step-no">5</span>终面(Leader)：部门负责人或CEO面试</div>
+                    <div class="sop-step"><span class="step-no">6</span>背景调查：候选人背景核实</div>
+                </div>
+            </div>
+
+            <div class="sop-card fade-in">
+                <div class="sop-header">
+                    <div class="sop-icon">流</div>
+                    <div class="sop-title">
+                        <h4>SOP-6 自动化工作流建设</h4>
+                        <span>业务流程自动化搭建指南</span>
+                    </div>
+                </div>
+                <div class="sop-steps">
+                    <div class="sop-step"><span class="step-no">1</span>流程梳理：梳理当前流程，识别瓶颈</div>
+                    <div class="sop-step"><span class="step-no">2</span>自动化评估：频率、复杂度、ROI潜力</div>
+                    <div class="sop-step"><span class="step-no">3</span>工具选型：Zapier、Make、Power Automate</div>
+                    <div class="sop-step"><span class="step-no">4</span>开发实施：构建和配置自动化流程</div>
+                    <div class="sop-step"><span class="step-no">5</span>测试验证：样本数据测试，监控错误</div>
+                    <div class="sop-step"><span class="step-no">6</span>上线运维：部署、培训、监控和告警</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 评估体系 -->
+    <section class="section eval-section" id="eval">
+        <div class="section-header">
+            <h2>📊 评估中心</h2>
+            <p>基于Cat Wu AI-Native PM方法论的质量评估体系</p>
+        </div>
+        <div class="eval-grid">
+            <div class="eval-card fade-in">
+                <div class="eval-score">5分</div>
+                <div class="eval-label">卓然 · Exceptional</div>
+                <div class="eval-desc">远超预期，表现卓越，具有标杆作用</div>
+            </div>
+            <div class="eval-card fade-in">
+                <div class="eval-score">4分</div>
+                <div class="eval-label">优秀 · Excellent</div>
+                <div class="eval-desc">超过预期，高质量完成</div>
+            </div>
+            <div class="eval-card fade-in">
+                <div class="eval-score">3分</div>
+                <div class="eval-label">良好 · Good</div>
+                <div class="eval-desc">达到预期，可接受</div>
+            </div>
+            <div class="eval-card fade-in">
+                <div class="eval-score">2分</div>
+                <div class="eval-label">一般 · Fair</div>
+                <div class="eval-desc">低于预期，需要改进</div>
+            </div>
+            <div class="eval-card fade-in">
+                <div class="eval-score">1分</div>
+                <div class="eval-label">较差 · Poor</div>
+                <div class="eval-desc">未达预期，问题明显</div>
+            </div>
+            <div class="eval-card fade-in">
+                <div class="eval-score">0分</div>
+                <div class="eval-label">极差 · Failing</div>
+                <div class="eval-desc">完全不符合要求</div>
+            </div>
+        </div>
+
+        <div style="max-width: 800px; margin: 60px auto 0; text-align: center;">
+            <h3 style="font-size: 1.3rem; margin-bottom: 20px;">🎯 阈值处理规则</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px;">
+                <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); padding: 16px; border-radius: 8px;">
+                    <div style="color: #10b981; font-weight: 600;">≥4.0 绿色通过</div>
+                    <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px;">高质量标准</div>
+                </div>
+                <div style="background: rgba(234, 179, 8, 0.1); border: 1px solid rgba(234, 179, 8, 0.3); padding: 16px; border-radius: 8px;">
+                    <div style="color: #eab308; font-weight: 600;">3.0-3.9 黄色警告</div>
+                    <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px;">需要改进计划</div>
+                </div>
+                <div style="background: rgba(249, 115, 22, 0.1); border: 1px solid rgba(249, 115, 22, 0.3); padding: 16px; border-radius: 8px;">
+                    <div style="color: #f97316; font-weight: 600;">2.0-2.9 橙色复核</div>
+                    <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px;">主管复核确认</div>
+                </div>
+                <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); padding: 16px; border-radius: 8px;">
+                    <div style="color: #ef4444; font-weight: 600;">&lt;2.0 红色拒绝</div>
+                    <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px;">重新提交</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer id="contact">
+        <div class="footer-logo">
+            <div class="footer-logo-icon">🚢</div>
+            <span>CBEC 跨境电商运营系统</span>
+        </div>
+        <p class="footer-text">
+            AI-Native智能运营平台 · 让跨境电商运营更高效
+        </p>
+        <p class="footer-version">
+            Version 2.0 AI-Native · Built with ❤️
+        </p>
+    </footer>
+
+    <script>
+        // 滚动动画
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
